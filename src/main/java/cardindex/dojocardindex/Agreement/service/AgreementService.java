@@ -3,6 +3,7 @@ package cardindex.dojocardindex.Agreement.service;
 import cardindex.dojocardindex.Agreement.model.Agreement;
 import cardindex.dojocardindex.Agreement.repository.AgreementRepository;
 import cardindex.dojocardindex.web.dto.AgreementRequest;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,6 +17,7 @@ public class AgreementService {
 
     private final AgreementRepository repository;
 
+    @Autowired
     public AgreementService(AgreementRepository repository) {
         this.repository = repository;
     }

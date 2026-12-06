@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Споразумение</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm 10mm;
+        }
+
+        body {
+            font-family: 'Ubuntu', Arial, Helvetica, sans-serif;
+            font-size: 11pt;
+            line-height: 1.05;
+            color: #222222;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3, h4, p, ul, ol, li {
+            margin: 0;
+            padding: 0;
+        }
+
+        .document {
+            width: 100%;
+        }
+
+        .header {
+            margin-bottom: 14pt;
+            padding-bottom: 8pt;
+            border-bottom: 1px solid #d6d6d6;
+        }
+
+        .title {
+            font-size: 16pt;
+            font-weight: bold;
+            margin: 0 0 6pt 0;
+            color: #1f4e79;
+        }
+
+        h2 {
+            font-size: 13pt;
+            margin: 10pt 0 4pt 0;
+            line-height: 1.2;
+        }
+
+        .meta {
+            font-size: 10pt;
+            color: #555555;
+        }
+
+        .meta-item {
+            display: block;
+            margin-bottom: 3pt;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #222222;
+        }
+
+        .content {
+            font-size: 11pt;
+            color: #222222;
+        }
+
+        .content p {
+            margin: 0 0 4pt 0;
+        }
+
+        .content ul {
+            margin: 0 0 2pt 0;
+            padding-left: 12pt;
+        }
+
+        .content li {
+            margin: 0;
+            padding: 0;
+            line-height: 1.05;
+        }
+
+        .content li + li {
+            margin-top: 0;
+        }
+
+        .footer-note {
+            margin-top: 10pt;
+            padding-top: 5pt;
+            border-top: 1px solid #d6d6d6;
+            font-size: 8pt;
+            color: #666666;
+        }
+
+    </style>
+</head>
+<body>
+<div class="document">
+    <div class="header">
+        <div class="title" th:text="${agreement.title}">Заглавие</div>
+        <div class="meta">
+            <span class="meta-item"><span class="label">Създадено:</span> <span th:text="${#temporals.format(agreement.createdAt,'dd-MM-yyyy')}">01-01-2026</span></span>
+            <span class="meta-item"><span class="label">Статус:</span> <span th:text="${agreement.active} ? 'Активно' : 'Неактивно'">Активно</span></span>
+        </div>
+    </div>
+
+    <div class="content" th:utext="${formattedContent}">Описание на споразумението...</div>
+
+    <div class="footer-note">
+        Този документ е автоматично генериран чрез информационната система на Драгон Доджо.
+    </div>
+
+</div>
+</body>
+</html>

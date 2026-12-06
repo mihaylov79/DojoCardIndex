@@ -27,6 +27,7 @@
         <div class="agreement-title" th:text="${agreement.title}">Заглавие</div>
         <div class="agreement-content" th:utext="${#strings.replace(#strings.replace(#strings.replace(#strings.replace(agreement.content, '<hr>', '<br><br>'), '\r\n', '<br/>'), '\n', '<br/>'), '\r', '<br/>')}">Описание на споразумението...</div>
         <div class="agreement-details-actions">
+            <a class="btn" th:href="@{/agreements/export/pdf/{agreementId}(agreementId=${agreement.id})}"><i class="fas fa-file-pdf"></i> Изтегли PDF</a>
             <button class="btn" onclick="window.history.back()"><i class="fas fa-arrow-left"></i> Затвори</button>
         </div>
     </div>
